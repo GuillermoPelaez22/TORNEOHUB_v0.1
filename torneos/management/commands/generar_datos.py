@@ -13,9 +13,9 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         fake = Faker('es_ES')
-        Torneo.objects.all().delete()
-        Equipo.objects.all().delete()
-        Deporte.objects.all().delete()
+        if Deporte.objects.exists():
+            self.stdout.write('Ya hay datos, no se genera nada.')
+            return
 
         base = [('Baloncesto', 5), ('Pádel', 2), ('Tenis de mesa', 1), ('Fútbol sala', 5),
                 ('Balonmano', 7), ('Voleibol', 6)]

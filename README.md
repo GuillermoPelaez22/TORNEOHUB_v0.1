@@ -13,6 +13,12 @@ python manage.py generar_datos
 python manage.py runserver
 ```
 
+Para volver a arrancarlo de nuevo:
+```bash
+source venv/bin/activate
+python manage.py runserver
+```
+
 Abre http://127.0.0.1:8000/
 
 ## Enlaces para comprobar cada CRUD
