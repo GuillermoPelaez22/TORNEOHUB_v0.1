@@ -1,0 +1,18 @@
+{% extends 'torneos/base.html' %}
+{% block contenido %}
+<h1>TorneoHub</h1>
+<p>Gestiona deportes, equipos y torneos.</p>
+
+<ul class="enlaces">
+  <li><a href="{% url 'deporte_lista' %}">Deportes ({{ total_deportes }})</a></li>
+  <li><a href="{% url 'equipo_lista' %}">Equipos ({{ total_equipos }})</a></li>
+  <li><a href="{% url 'torneo_lista' %}">Torneos ({{ total_torneos }})</a></li>
+</ul>
+
+<h2>Torneos activos</h2>
+{% for torneo in torneos %}
+  <p>{{ torneo.nombre }} · {{ torneo.deporte }} · {{ torneo.get_estado_display }} · {{ torneo.fecha_inicio|date:"d/m/Y" }}</p>
+{% empty %}
+  <p>No hay torneos activos.</p>
+{% endfor %}
+{% endblock %}

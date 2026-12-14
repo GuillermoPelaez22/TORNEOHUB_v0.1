@@ -1,0 +1,24 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}TorneoHub{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/estilo.css' %}">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="{% url 'inicio' %}">TorneoHub</a>
+    <nav>
+      <a href="{% url 'torneo_lista' %}">Torneos</a>
+      <a href="{% url 'equipo_lista' %}">Equipos</a>
+      <a href="{% url 'deporte_lista' %}">Deportes</a>
+    </nav>
+  </header>
+  <main class="contenido">
+    {% for mensaje in messages %}<p class="aviso">{{ mensaje }}</p>{% endfor %}
+    {% block contenido %}{% endblock %}
+  </main>
+  <footer class="pie">TorneoHub · versión reducida</footer>
+</body>
+</html>

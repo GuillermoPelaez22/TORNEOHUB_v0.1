@@ -1,0 +1,32 @@
+{% extends 'torneos/base.html' %}
+{% block contenido %}
+<h1>Equipos</h1>
+<a class="boton" href="{% url 'equipo_crear' %}">Nuevo equipo</a>
+
+<form method="get" class="busqueda">
+  {% for campo in form %}
+    <label>{{ campo.label }} {{ campo }}</label>
+    {% for e in campo.errors %}<span class="error">{{ e }}</span>{% endfor %}
+  {% endfor %}
+  <button type="submit">Buscar</button>
+  <a href="{% url 'equipo_lista' %}">Limpiar</a>
+</form>
+
+<table>
+  <tr><th>Escudo</th><th>Nombre</th><th>Ciudad</th><th>Deporte</th><th>Acciones</th></tr>
+  {% for equipo in equipos %}
+  <tr>
+    <td>{% if equipo.escudo %}<img class="escudo" src="{{ equipo.escudo.url }}" alt="Escudo de {{ equipo.nombre }}">{% else %}—{% endif %}</td>
+    <td>{{ equipo.nombre }}</td>
+    <td>{{ equipo.ciudad }}</td>
+    <td>{{ equipo.deporte }}</td>
+    <td>
+      <a href="{% url 'equipo_editar' equipo.pk %}">Editar</a>
+      <a class="peligro" href="{% url 'equipo_eliminar' equipo.pk %}">Eliminar</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="5">No hay equipos.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

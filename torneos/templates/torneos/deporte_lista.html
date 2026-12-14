@@ -1,0 +1,31 @@
+{% extends 'torneos/base.html' %}
+{% block contenido %}
+<h1>Deportes</h1>
+<a class="boton" href="{% url 'deporte_crear' %}">Nuevo deporte</a>
+
+<form method="get" class="busqueda">
+  {% for campo in form %}
+    <label>{{ campo.label }} {{ campo }}</label>
+    {% for e in campo.errors %}<span class="error">{{ e }}</span>{% endfor %}
+  {% endfor %}
+  <button type="submit">Buscar</button>
+  <a href="{% url 'deporte_lista' %}">Limpiar</a>
+</form>
+
+<table>
+  <tr><th>Nombre</th><th>Jugadores por equipo</th><th>Descripción</th><th>Acciones</th></tr>
+  {% for deporte in deportes %}
+  <tr>
+    <td>{{ deporte.nombre }}</td>
+    <td>{{ deporte.jugadores_por_equipo }}</td>
+    <td>{{ deporte.descripcion }}</td>
+    <td>
+      <a href="{% url 'deporte_editar' deporte.pk %}">Editar</a>
+      <a class="peligro" href="{% url 'deporte_eliminar' deporte.pk %}">Eliminar</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="4">No hay deportes.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

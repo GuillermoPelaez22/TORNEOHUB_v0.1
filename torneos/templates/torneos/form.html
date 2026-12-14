@@ -1,0 +1,17 @@
+{% extends 'torneos/base.html' %}
+{% block contenido %}
+<h1>{{ titulo }}</h1>
+<form method="post" enctype="multipart/form-data" class="formulario" novalidate>
+  {% csrf_token %}
+  {% for e in form.non_field_errors %}<p class="error">{{ e }}</p>{% endfor %}
+  {% for campo in form %}
+    <div class="campo">
+      <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+      {{ campo }}
+      {% for e in campo.errors %}<span class="error">{{ e }}</span>{% endfor %}
+    </div>
+  {% endfor %}
+  <button type="submit">Guardar</button>
+  <a href="{% url volver %}">Cancelar</a>
+</form>
+{% endblock %}

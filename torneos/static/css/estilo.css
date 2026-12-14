@@ -1,0 +1,31 @@
+:root{--tinta:#14261f;--cesped:#1f6f50;--raya:#e9b824;--papel:#f3f5f2;--borde:#d5dcd7;--peligro:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Roboto,sans-serif;background:var(--papel);color:var(--tinta);line-height:1.5}
+a{color:var(--cesped)}
+.barra{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem 1.5rem;background:var(--tinta)}
+.marca{color:#fff;font-weight:800;font-size:1.3rem;text-decoration:none;border-bottom:3px solid var(--raya)}
+.barra nav{display:flex;gap:1.2rem}
+.barra nav a{color:#d9e4de;text-decoration:none}
+.barra nav a:hover{color:var(--raya)}
+.contenido{max-width:60rem;margin:0 auto;padding:1.5rem 1rem 3rem}
+.pie{text-align:center;color:#5c6b64;padding:1.5rem;font-size:.9rem}
+.aviso{background:#e1f2e9;border-left:4px solid var(--cesped);padding:.7rem 1rem}
+.boton,button{display:inline-block;background:var(--cesped);color:#fff;border:0;padding:.5rem 1rem;border-radius:6px;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.boton:hover,button:hover{background:var(--tinta)}
+.peligro-fondo{background:var(--peligro)}
+.peligro{color:var(--peligro)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--raya);outline-offset:2px}
+.enlaces{display:flex;flex-wrap:wrap;gap:1rem;list-style:none;padding:0}
+.enlaces a{display:block;background:#fff;border:1px solid var(--borde);border-radius:8px;padding:1rem 1.5rem;text-decoration:none;font-weight:600}
+.busqueda{display:flex;flex-wrap:wrap;gap:.8rem 1rem;align-items:end;background:#fff;border:1px solid var(--borde);border-radius:8px;padding:1rem;margin:1rem 0}
+.busqueda label{display:flex;flex-direction:column;font-size:.9rem;gap:.2rem}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;padding:.45rem .6rem;border:1px solid #aab6af;border-radius:6px;font:inherit;background:#fff}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--borde);margin-top:1rem}
+th,td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--borde);vertical-align:middle}
+th{background:#e8ede9}
+td a{margin-right:.6rem}
+.escudo{width:40px;height:40px;object-fit:cover;border-radius:50%;border:2px solid var(--raya)}
+.formulario{background:#fff;border:1px solid var(--borde);border-radius:8px;padding:1.2rem;max-width:34rem}
+.campo{margin-bottom:1rem}.campo label{display:block;font-weight:600;margin-bottom:.25rem}
+.campo ul{list-style:none;padding:0;margin:0}.campo ul label{font-weight:400;display:inline}
+.error{display:block;color:var(--peligro);font-size:.9rem}
